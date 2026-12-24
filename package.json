@@ -1,0 +1,42 @@
+{
+  "name": "pgschema-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual PostgreSQL 14+ schema comparison and safe migration workbench powered by pgschema v2.0+",
+  "scripts": {
+    "dev": "concurrently -k -n api,ui -c blue,green \"tsx watch server/index.ts\" \"vite\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:ui": "vite",
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
+    "start": "node dist-server/index.js",
+    "start:lan": "node dist-server/index.js --lan",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "diff": "^8.0.2",
+    "express": "^5.1.0",
+    "lucide-react": "^0.511.0",
+    "pg": "^8.16.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^8.0.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "@tailwindcss/vite": "^4.1.7",
+    "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
